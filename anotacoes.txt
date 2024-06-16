@@ -1,0 +1,26 @@
+# Índice das colunas
+
+    # BHARQS_2016 até BHARQS_2022/antes_virada
+
+        data        -> 1
+        bh_chave    -> 2
+        valor       -> 12
+
+    # pas_r_2016 até pas_r_2022/antes_virada
+
+        bh_chave    -> 4
+        id          -> 6
+
+    # BHARQS_2022/depois_virada
+
+        data        -> 1
+        bh_chave    -> 3
+        valor       -> 9
+    
+    # pas_r_2022/depois_virada
+
+        bh_chave    -> 4
+        id          -> 12
+
+PAS_R_ANTES_VIRADA = 'pas_r_2022_01_07_16_31_50.dados'
+PAS_R_DEPOIS_VIRADA = 'pas_r_2022_01_07_16_51_43.dados'

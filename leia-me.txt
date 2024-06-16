@@ -1,0 +1,67 @@
+######### Coleta_Dados_pas_n #########
+
+scripts_bharqs/Coleta_Dados_pas_n/main.sh:
+
+	Variável onde é feita a seleção dos arquivos que serão processados:
+	
+		ARQUIVOS="bhpas_h_20[12]*.dados"
+
+scripts_bharqs/Coleta_Dados_pas_n/CONFIG/id:
+
+	Preencher com os sinais a serem coletados:
+	
+	Exemplo:
+	
+		SITAT_4ATB-20_MVA
+		SITTD_IBDTGD2_MW
+		CPTLN_LTTPLN_MVA
+		CPTLN_LTTPLN_MW
+		SITTT_04L7_MW
+
+######### Coleta_Resultados #########
+
+Coleta os resultados de cada 'Coleta_Dados_pas_n/RESULT'.
+
+scripts_bharqs/Coleta_Resultados/id:
+
+	Preencher com os sinais a serem coletados de cada Coleta_Dados_pas_n:
+	
+	Exemplo:
+	
+		SITAT_4ATB-20_MVA
+		SITTD_IBDTGD2_MW
+		CPTLN_LTTPLN_MVA
+		CPTLN_LTTPLN_MW
+		SITTT_04L7_MW
+
+######### LEMBRETE #########
+
+Variáveis a serem atualizadas caso a aplicação mude de diretório:
+
+	scripts_bharqs/Coleta_Dados_pas_n/paths.sh
+
+		CAMINHO_HISTORICO="/export/home/sagetr1/BHARQS"
+		
+	scripts_bharqs/Coleta_Resultados/coleta_resultados.sh:
+	
+		CAMINHO_APLICACAO="/export/home/sagetr1/scripts_bharqs/Coleta_Resultados"
+		
+Como executar:
+
+	Coleta_Dados_pas_n:
+
+		bash main.sh
+	
+	Coleta_Resultados:
+	
+		bash coleta_resultados.sh
+
+######### Paralelismo #########
+
+Para executar as aplicações em paralelo, basta criar cópias do 'Coleta_Dados_pas_n', onde, para cada cópia,
+deverá ser adicionado um número ao final do nome do diretório. Por exemplo: 'Coleta_Dados_pas_1', 'Coleta_Dados_pas_2',etc.
+
+Após realizada as cópias, criar uma sessão para cada aplicação, navegar até o díretório da aplicação utilizando as sessões,
+editar a variável 'ARQUIVOS' em 'main.sh' de cada aplicação, selecionando os arquivos que serão processados e, executar 'main.sh' utilizando as sessões.
+
+A quantidade de aplicações em paralelo são ilimitadas, dependendo apenas do desempenho do servidor.
